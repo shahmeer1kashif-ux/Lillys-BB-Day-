@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Shehnila Khaled 💖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-birthday-overlay">
+        <div class="marquee-line">HAPPY BIRTHDAY SHEHNILA KHALED 🌸 HAPPY BIRTHDAY SHEHNILA KHALED 🌸</div>
+        <div class="marquee-line reverse">HAPPY BIRTHDAY SHEHNILA KHALED 🌸 HAPPY BIRTHDAY SHEHNILA KHALED 🌸</div>
+        <div class="marquee-line">HAPPY BIRTHDAY SHEHNILA KHALED 🌸 HAPPY BIRTHDAY SHEHNILA KHALED 🌸</div>
+    </div>
+    
+    <canvas id="bg-canvas"></canvas>
+
+    <audio id="bg-music-stream" loop preload="auto">
+        <source src="https://pub-c5e31b5cdafb419a824e611812ebda5b.r2.dev/dhruv_double_take.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="hud-controls">
+        <button class="hud-btn" id="toggle-music" aria-label="Toggle Music">🎵</button>
+        <button class="hud-btn" id="toggle-sfx" aria-label="Toggle Sound FX">🔊</button>
+    </div>
+
+    <div class="scene active" id="scene-1">
+        <h1 class="bubbly-text heavy-title">A special surprise is waiting for you 🎁</h1>
+        <div class="gift-container" id="gift-trigger">
+            <div class="gift-lid"></div>
+            <div class="gift-box"></div>
+        </div>
+        <div class="action-hint animate-pulse">✨ Tap the gift box to unlock the magic ✨</div>
+    </div>
+
+    <div class="scene" id="scene-2">
+        <h1 class="bubbly-text giant-title">Happy Birthday Shehnila Khaled ❤️</h1>
+        <p class="subtitle">A magical day made just for you 🎂</p>
+        <div class="action-hint next-btn" id="to-scene-3">Click to next ➔</div>
+    </div>
+
+    <div class="scene" id="scene-3">
+        <h2 class="bubbly-text master-subtitle" id="cake-instruction">Tap the cake to blow the candles ✨</h2>
+        <div class="cake-container" id="cake-trigger">
+            <div class="candle">
+                <div class="flame" id="candle-flame"></div>
+                <div class="smoke" id="candle-smoke"></div>
+            </div>
+            <div class="cake">
+                <div class="cake-frosting"></div>
+            </div>
+        </div>
+        <div id="cake-post-container" style="display:none; text-align:center;">
+            <h2 class="bubbly-text giant-title">Happy Birthday Shehnila Khaled &lt;3</h2>
+            <div class="action-hint next-btn" id="to-scene-4" style="margin-top:30px;">Click to next ➔</div>
+        </div>
+    </div>
+
+    <div class="scene" id="scene-4">
+        <h2 class="bubbly-text giant-title">A Moment for Us 💖</h2>
+        <div class="romance-stage" id="romance-stage">
+            <div class="character boy"><div class="char-head"></div><div class="arm"></div></div>
+            <div class="character girl"><div class="char-head"></div><div class="arm"></div><div class="cake-slice" id="held-cake-slice">🍰</div></div>
+        </div>
+        <div class="love-hearts-box" id="hearts-emitter-deck"></div>
+        <div class="action-hint next-btn" id="to-scene-5" style="display:none;">Click to next ➔</div>
+    </div>
+
+    <div class="scene" id="scene-5">
+        <h2 class="bubbly-text giant-title">Smile honey 😊</h2>
+        <div class="poetry-box" id="poetry-container">
+            <div class="poetry-line">🌹 Hota ma agar shayar to har nazam tere naam likhta</div>
+            <div class="poetry-line">🌹 Har lafz tere naam likhta har pal tera bin jeeta</div>
+            <div class="poetry-line">🌹 Har Nuun tere naam kerta har laah tera geet gata</div>
+            <div class="poetry-line">🌹 Har pal tujhe sunata har pal geet gata</div>
+            <div class="poetry-line">🌹 Har saans ijazat se leta har tasweer me tujhe pata</div>
+            <div class="poetry-line">🌹 Har kaam tere naam kerta</div>
+            <div class="poetry-line">🌹 Har dard apna sard kerta</div>
+            <div class="poetry-line">🌹 Har ruh ko dastaan sunata</div>
+            <div class="poetry-line">🌹 Teri nazam teri lafz batata</div>
+            <div class="poetry-line">🌹 Jeeta jaagta Marta marata</div>
+            <div class="poetry-line">🌹 Is kashish me bhi na bhulata</div>
+            <div class="poetry-line">🌹 Dil rakhta ikhtiyar rakhta mohabbat aur pyar rakhta</div>
+            <div class="poetry-line">🌹 Subha chor kar sirf shaam sunata neeli pari ki dastaan sunata</div>
+            <div class="poetry-line" style="text-align: right; font-weight: 700; color: var(--gold);">~ Shamm</div>
+        </div>
+        <div class="action-hint next-btn" id="to-scene-6" style="display:none; margin-top:20px;">Click to next ➔</div>
+    </div>
+
+    <div class="scene" id="scene-6">
+        <div class="heart-proposal" id="heart-trigger"></div>
+        <div class="ring-reveal" id="ring-reveal">💍</div>
+        <div id="proposal-text-chain">
+            <h1 class="bubbly-text massive-proposal-text" id="proposal-text"></h1>
+        </div>
+        <div class="action-hint" id="heart-hint">✨ Tap the pulsating heart to unlock it ✨</div>
+    </div>
+
+    <div class="scene" id="scene-7">
+        <h1 class="bubbly-text giant-title">What is your answer? 💞</h1>
+        <div class="btn-portal">
+            <button class="choice-btn btn-yes" id="btn-yes">💖 YES</button>
+            <button class="choice-btn btn-definitely" id="btn-definitely">💞 DEFINITELY YES</button>
+        </div>
+        <div id="final-declaration" style="display:none; margin-top: 35px;">
+            <h2 class="bubbly-text giant-title" style="color: var(--gold); font-size: 2.5rem;">We’re officially Shammy & Neelo now hehe ❤️</h2>
+            <p class="subtitle" style="font-style: italic; color: #ffe4e6; font-size: 1.4rem; margin-top: 15px;">“Where I go, you’re destined there my dear Lily” 🌹</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
